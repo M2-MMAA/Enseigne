@@ -59,17 +59,23 @@ class Enseigne:
             NotImplementedError: Méthode pas encore écrite.
         """
         raise NotImplementedError("code en cours")
-
+        
     def montant_moyen_par_client(self) -> float:
         """Calcule le montant moyen des achats par client.
 
-        Returns:
-            Le montant moyen des achats par client, en euros.
+        Le montant total de tous les achats de l'enseigne est divisé par
+        le nombre de clients (les clients sans achat comptent dans la moyenne).
 
-        Raises:
-            NotImplementedError: Méthode pas encore écrite.
+        Returns:
+            Le montant moyen des achats par client, en euros ;
+            0.0 si l'enseigne n'a aucun client.
         """
-        raise NotImplementedError("code en cours")
+        if not self.clients:
+            return 0.0
+        total = sum(
+            achat.montant() for client in self.clients for achat in client.achats
+        )
+        return total / len(self.clients)
 
     def __str__(self) -> str:
         """Renvoie le nom de l'enseigne et ses effectifs.
