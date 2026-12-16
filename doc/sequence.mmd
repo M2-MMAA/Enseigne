@@ -4,15 +4,15 @@ sequenceDiagram
     participant Enseigne
     participant Vendeur
 
-    Directeur->>Enseigne: authentifier(identifiant, motDePasse)
+    Directeur->>Enseigne: authentifier(identifiant, mot_de_passe)
     alt authentification échouée
-        Enseigne-->>Directeur: erreurAuthentification
+        Enseigne-->>Directeur: erreur_authentification
     else authentification réussie
         Enseigne-->>Directeur: menu
-        Directeur->>Enseigne: montantVendeur()
-        Enseigne-->>Directeur: listeVendeurs
-        Directeur->>Enseigne: choisirVendeur(vendeur)
-        Enseigne->>Vendeur: montantTotalVendeur()
+        Directeur->>Enseigne: liste_vendeurs()
+        Enseigne-->>Directeur: vendeurs
+        Directeur->>Enseigne: choisir_vendeur(vendeur)
+        Enseigne->>Vendeur: montant_total()
         Vendeur-->>Enseigne: montant
-        Enseigne-->>Directeur: montantDuVendeur
+        Enseigne-->>Directeur: montant
     end
