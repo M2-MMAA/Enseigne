@@ -68,15 +68,12 @@ class SecteurActivite:
         self.vendeurs.append(vendeur)
 
     def montant_total(self) -> float:
-        """Calcule le montant total des ventes du secteur.
+        """Calcule le montant total des ventes du secteur : la somme de ses rayons.
 
         Returns:
             Le montant total des ventes du secteur, en euros.
-
-        Raises:
-            NotImplementedError: Méthode pas encore écrite.
         """
-        raise NotImplementedError("code en cours")
+        return sum(rayon.montant_total() for rayon in self.rayons)
 
     def __str__(self) -> str:
         """Renvoie le nom du secteur, ses effectifs et son responsable.
