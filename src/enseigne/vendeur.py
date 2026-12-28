@@ -103,7 +103,6 @@ class Vendeur(Personne):
 if __name__ == "__main__":
     from enseigne.rayon import Rayon
 
-    # test 1
     rayon_vtt = Rayon("VTT")
     vendeur = Vendeur(
         "Benguigui", "Jean", "0624567267", "jean.benguigui@exemple.fr", date(2024, 9, 1), 3, rayon_vtt
@@ -111,8 +110,7 @@ if __name__ == "__main__":
     print(vendeur)
     print(rayon_vtt)
     vendeur.imprimer_fiche()
-    
-    # test 2
+
     rayon_bio = Rayon("Bio")
     vendeuse = Vendeur(
         "Machin", "Solange", "0605040302", "solange@tg.com", date(2000, 1, 1), 4, rayon_bio
