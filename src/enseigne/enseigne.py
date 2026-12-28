@@ -54,11 +54,13 @@ class Enseigne:
 
         Returns:
             La liste des vendeurs.
-
-        Raises:
-            NotImplementedError: Méthode pas encore écrite.
         """
-        raise NotImplementedError("code en cours")
+        return [
+            vendeur
+            for magasin in self.magasins
+            for secteur in magasin.secteurs
+            for vendeur in secteur.vendeurs
+        ]
 
     def montant_moyen_par_client(self) -> float:
         """Calcule le montant moyen des achats par client.
