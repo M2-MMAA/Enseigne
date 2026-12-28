@@ -63,22 +63,16 @@ class Vendeur(Personne):
 
         Args:
             montant: Montant de la vente, en euros.
-
-        Raises:
-            NotImplementedError: Méthode pas encore écrite.
         """
-        raise NotImplementedError("code en cours")
+        self.montant_ventes += montant
 
     def montant_total(self) -> float:
         """Renvoie le montant total des ventes du vendeur.
 
         Returns:
             Le montant total des ventes, en euros.
-
-        Raises:
-            NotImplementedError: Méthode pas encore écrite.
         """
-        raise NotImplementedError("code en cours")
+        return self.montant_ventes
 
     def fiche_signaletique(self) -> str:
         """Construit la fiche signalétique du vendeur.
@@ -116,3 +110,12 @@ if __name__ == "__main__":
     print(vendeur)
     print(rayon_vtt)
     vendeur.imprimer_fiche()
+
+    rayon_bio = Rayon("Bio")
+    vendeuse = Vendeur(
+        "Machin", "Solange", "0605040302", "solange@tg.com", date(2000, 1, 1), 4, rayon_bio
+    )
+    print(vendeuse)
+    vendeuse.ajouter_vente(5000)
+    vendeuse.ajouter_vente(3.8)
+    print(vendeuse.montant_total())
