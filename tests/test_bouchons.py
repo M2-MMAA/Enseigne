@@ -8,8 +8,6 @@ from __future__ import annotations
 import pytest
 
 BOUCHONS = {
-    "Vendeur.ajouter_vente": lambda g: g.jean.ajouter_vente(10.0),
-    "Vendeur.montant_total": lambda g: g.jean.montant_total(),
     "SecteurActivite.montant_total": lambda g: g.secteur.montant_total(),
     "Enseigne.liste_vendeurs": lambda g: g.enseigne.liste_vendeurs(),
 }
