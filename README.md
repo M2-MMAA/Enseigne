@@ -108,13 +108,17 @@ Enseigne/
 | Rôle | Personnes |
 |----------|-------------|
 | GITHUB | Mathis, Josquin, Raoul |
-| Dictionnaire | Jodie, Judith, Lilou, Anaïs |
-| Diagramme UML (Use Case) | ???? |
-| Diagramme UML (Séquence) | ???? |
+| Dictionnaire des données | Raoul |
+| Diagramme UML (Use Case) | Judith |
+| Diagramme UML (Séquence) | Anaïs |
 | Diagramme UML (Classe) | Salihou + Mathis |
+| Diagrammes en PDF | Raoul |
 | Scrum Master |  Jodie + Séphora |
 | Product Owner | Dimitri + Mathis |
-| Programme principal | Josquin + Jodie |
+| Programme principal | Raoul |
+| Doc d'utilisation | Raoul |
+
+Le détail des tâches est dans l'onglet **Issues** : chaque issue nomme la personne, le fichier, l'échéance, une étiquette de priorité (`indispensable`, `souhaitable`, `bonus`) et un *milestone* par sprint (le calendrier : `doc/gantt.mmd`). Une issue « à attribuer » attend un volontaire : propose-toi en commentaire.
 
 
 
@@ -125,7 +129,7 @@ Enseigne/
 | Achat| Séphora |
 | Produit | Dimitri |
 | Enseigne | Mathieu |
-| Vendeur |  Assil |
+| Vendeur | Mathis, Josquin |
 | Rayon | Mathis |
 | SecteurActivite | Yoliza |
 | Magasin | Jodie |
@@ -141,7 +145,7 @@ Avant votre première contribution, lisez le guide **[CONTRIBUTING.md](CONTRIBUT
 
 ## Livraisons
 
-Chaque livraison est un **tag** posé sur `main` par les responsables GitHub à la date limite (`S42`, `S46`, `S50`…). Le code livré est consultable dans l'onglet **Releases** du dépôt, ou via le menu de sélection des branches et tags.
+Chaque livraison est un **tag** posé sur `main` par les responsables GitHub à la date limite, nommé d'après la semaine de l'année (`S42`…). La version rendue est la branche `TD01` (date limite : 08/01/2027). Le code livré est consultable dans l'onglet **Releases** du dépôt, ou via le menu de sélection des branches et tags.
 
 Une PR fusionnée après la date limite part simplement dans la livraison suivante.
 
