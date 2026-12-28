@@ -8,10 +8,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List
 
+from enseigne.achat import Achat
 from enseigne.personne import Personne
 
 if TYPE_CHECKING:
-    from enseigne.achat import Achat
     from enseigne.produit import Produit
 
 
@@ -45,6 +45,9 @@ class Client(Personne):
     def acheter(self, produit: Produit, quantite: int) -> Achat:
         """Fait acheter un produit au client.
 
+        L'achat est ajouté aux achats du client et son montant est crédité au
+        vendeur du rayon du produit.
+
         Args:
             produit: Produit acheté.
             quantite: Nombre d'exemplaires achetés.
@@ -53,9 +56,16 @@ class Client(Personne):
             L'achat créé.
 
         Raises:
-            NotImplementedError: Méthode pas encore écrite.
+            ValueError: Si le rayon du produit n'a pas de vendeur ; aucun achat
+                n'est alors enregistré.
         """
-        raise NotImplementedError("code en cours")
+        vendeur = produit.rayon.vendeur
+        if vendeur is None:
+            raise ValueError(f"Le rayon {produit.rayon.code_rayon} n'a pas de vendeur")
+        achat = Achat(produit, quantite)
+        vendeur.ajouter_vente(achat.montant())
+        self.ajouter_achat(achat)
+        return achat
 
     def montant_moyen_achat(self) -> float:
         """Calcule le montant moyen des achats du client.
@@ -78,7 +88,6 @@ class Client(Personne):
 
 
 if __name__ == "__main__":
-    from enseigne.achat import Achat
     from enseigne.produit import Produit
     from enseigne.rayon import Rayon
 
