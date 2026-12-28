@@ -57,3 +57,22 @@ def test_afficher(capsys):
     sortie = capsys.readouterr().out
     for champ in ("Martin", "Léa", "0600000000", "lea.martin@exemple.fr"):
         assert champ in sortie
+
+
+def test_acheter(graphe, monkeypatch):
+    # ajouter_vente est remplacée : le test ne dépend pas de son écriture.
+    ventes = []
+    monkeypatch.setattr(graphe.paul, "ajouter_vente", ventes.append)
+    achat = graphe.lea.acheter(graphe.volant, 3)
+    assert achat.produit is graphe.volant
+    assert achat.quantite == 3
+    assert graphe.lea.achats == [graphe.achat, achat]
+    assert ventes == [pytest.approx(37.50)]
+
+
+def test_acheter_rayon_sans_vendeur(rayon):
+    raquette = Produit("P001", "Raquette", 89.90, rayon)
+    client = Client("Martin", "Léa", "0600000000", "lea.martin@exemple.fr")
+    with pytest.raises(ValueError):
+        client.acheter(raquette, 1)
+    assert client.achats == []
