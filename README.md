@@ -33,6 +33,9 @@ Après avoir suivi les étapes ci-dessus (environnement virtuel activé), exécu
 enseigne
 ```
 
+- **[Guide d'utilisation](doc/UTILISATION.md)** : toutes les commandes, avec un exemple de chacune.
+- **[Dictionnaire des données](doc/DICTIONNAIRE.md)** : chaque classe et ses attributs.
+
 ## Lancer les tests et les démonstrations
 
 Environnement virtuel activé, depuis la racine du projet :
@@ -88,7 +91,7 @@ Enseigne/
 │   ├── CODEOWNERS        # Responsables GitHub qui valident les Pull Requests
 │   └── workflows/
 │       └── tests.yml     # Lance les tests à chaque Pull Request
-├── doc/                  # Documentation (Diagrammes UML Mermaid + script d'affichage)
+├── doc/                  # Documentation (guide d'utilisation, dictionnaire des données, diagrammes UML Mermaid + script d'affichage)
 ├── src/
 │   └── enseigne/
 │       ├── __init__.py   # Fichier d'initialisation des modules
