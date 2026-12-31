@@ -17,12 +17,13 @@ classDiagram
     +str nom
     +montant_total() float
   }
+  %% #95; s'affiche « _ » : écrit __del__, Mermaid le met en gras et retire les traits.
   class Rayon {
     +int compteur$
     +str code_rayon
     +str nom
     +montant_total() float
-    +__del__()
+    +#95;#95;del#95;#95;()
   }
   class Produit {
     +str code

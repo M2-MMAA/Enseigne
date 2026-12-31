@@ -52,6 +52,8 @@ Les tests et la vérification des types tournent aussi sur GitHub (Python 3.9 et
 
 Les diagrammes UML sont écrits dans le langage [Mermaid](https://mermaid.js.org/intro/).
 
+Ils existent aussi en PDF, dans [`doc/pdf/`](doc/pdf) : [classes](doc/pdf/class.pdf), [cas d'utilisation](doc/pdf/use_case.pdf), [séquence](doc/pdf/sequence.pdf) et [Gantt des sprints](doc/pdf/gantt.pdf).
+
 Pour les visualiser directement dans votre navigateur à l'aide du script de documentation, exécutez les commandes suivantes depuis la racine du projet :
 
 **Sur Linux et macOS :**
