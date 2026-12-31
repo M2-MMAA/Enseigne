@@ -189,16 +189,18 @@ Les livraisons sont des tags posés sur `main` par les responsables GitHub à ch
 
 ## Problèmes fréquents
 
+- **`python` ou `enseigne` n'est pas reconnu (« command not found »), ou `pip` refuse d'installer (« externally-managed-environment »)** : l'environnement virtuel n'est pas activé. Dans le dossier du projet, tapez `source .venv/bin/activate` (Mac, Linux) ou `.\.venv\Scripts\Activate.ps1` (Windows).
+- **Le terminal affiche `quote>` et ne répond plus** : il attend la fin d'une apostrophe. Faites Ctrl+C, puis recopiez la commande seule, sans le texte qui la suit.
 - **`git push` demande un mot de passe, ou « Authentication failed »** : GitHub n'accepte plus votre mot de passe en ligne de commande. Trois solutions, de la plus simple à la plus manuelle :
   1. **Windows** : au premier `git push`, Git for Windows ouvre normalement une fenêtre de connexion. Choisissez *Sign in with your browser* et autorisez l'accès. C'est mémorisé ensuite.
   2. **macOS / Linux**, ou si aucune fenêtre ne s'ouvre : installez [GitHub CLI](https://cli.github.com/), lancez `gh auth login`, puis choisissez *GitHub.com*, *HTTPS*, acceptez d'authentifier Git et choisissez *Login with a web browser*.
   3. **Jeton d'accès (token)**, sans rien installer : sur GitHub, allez dans *Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)*. Cochez `repo`, choisissez une date d'expiration (la fin du semestre, par exemple), puis copiez le jeton : il n'est affiché qu'une seule fois. Au prochain `git push`, donnez votre pseudo GitHub comme identifiant et collez le jeton à la place du mot de passe. Prenez bien un token *classic* : les tokens *fine-grained* doivent d'abord être approuvés par un administrateur de l'organisation.
 - **`Permission denied` ou erreur `403`** : vous n'avez pas encore accepté l'invitation à l'organisation, ou vous n'avez pas encore les droits. Prévenez un responsable GitHub.
-- **Push refusé sur `main` (« protected branch »)** : vous avez commité directement sur `main`. Vos changements ne sont pas perdus :
+- **Push refusé sur `main` (« protected branch »)** : vous avez commité directement sur `main`. Vos changements ne sont pas perdus. Ces trois commandes emmènent vos commits sur une nouvelle branche, l'envoient sur GitHub (ouvrez ensuite la Pull Request), puis remettent votre `main` local d'aplomb :
   ```console
-  git switch -c feat/ma-feature        # emmène vos commits sur une nouvelle branche
-  git push -u origin feat/ma-feature   # puis ouvrez la Pull Request
-  git branch -f main origin/main       # remet votre main local d'aplomb
+  git switch -c feat/ma-feature
+  git push -u origin feat/ma-feature
+  git branch -f main origin/main
   ```
 - **Push refusé sur votre branche (« rejected », « fetch first »)** : la branche sur GitHub contient des commits que vous n'avez pas (par exemple après un clic sur **Update branch**). Faites `git pull --no-edit`, puis `git push`.
 - **Un écran rempli de `~` s'ouvre après `git pull`, `git merge` ou `git commit`** : c'est l'éditeur Vim, qui vous demande de confirmer un message de commit. Tapez `:wq` puis Entrée pour valider et quitter. L'option `--no-edit` évite cet écran pour les fusions.

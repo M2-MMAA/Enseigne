@@ -15,7 +15,8 @@ git clone https://github.com/M2-MMAA/Enseigne.git
 cd Enseigne
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e .
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
 **Linux et macOS**
@@ -25,7 +26,8 @@ git clone https://github.com/M2-MMAA/Enseigne.git
 cd Enseigne
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
 L'installation se fait une seule fois. Ensuite, à chaque nouveau terminal, placez-vous dans le dossier `Enseigne` et activez l'environnement : `.\.venv\Scripts\Activate.ps1` sous Windows, `source .venv/bin/activate` sous Linux et macOS.

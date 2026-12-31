@@ -6,23 +6,29 @@ Ce projet consiste à créer une application pour gérer une enseigne de matéri
 
 ## Installation à partir d'un terminal
 
+Copiez les lignes une par une. Les deux lignes qui contiennent `venv` créent puis activent un environnement virtuel, pour ne rien installer dans le Python de votre ordinateur. Quand il est actif, `(.venv)` s'affiche au début de la ligne ; il faut le réactiver dans chaque nouveau terminal.
+
 ### Sur Linux et macOS
 ```bash
 git clone https://github.com/M2-MMAA/Enseigne.git
 cd Enseigne
-python3 -m venv .venv          # Évite d'installer dans l'environnement global
-source .venv/bin/activate      # Active l'environnement virtuel
-pip install -e .               # Installe le projet et ses dépendances
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
 ### Sur Windows (PowerShell)
 ```powershell
 git clone https://github.com/M2-MMAA/Enseigne.git
 cd Enseigne
-py -m venv .venv               # Évite d'installer dans l'environnement global (ou : python -m venv .venv)
-.\.venv\Scripts\Activate.ps1   # Active l'environnement virtuel
-pip install -e .               # Installe le projet et ses dépendances
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
+
+> Si `py` n'est pas reconnu, utilisez `python -m venv .venv`.
 
 > Si PowerShell refuse d'exécuter `Activate.ps1`, lancez une seule fois `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, puis réessayez.
 
@@ -38,13 +44,16 @@ enseigne
 
 ## Lancer les tests et les démonstrations
 
-Environnement virtuel activé, depuis la racine du projet :
+Environnement virtuel activé, depuis la racine du projet, installez une seule fois les outils de test :
 ```console
-pip install -e ".[dev]"     # Installe aussi pytest (une seule fois)
-python -m pytest -q          # Lance tous les tests du dossier tests/
-python -m mypy               # Vérifie les types (src/ et tests/)
-python -m enseigne.rayon     # Démonstration d'une classe (remplacer rayon par le nom du module)
+python -m pip install -e ".[dev]"
 ```
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `python -m pytest -q` | lance tous les tests du dossier `tests/` |
+| `python -m mypy` | vérifie les types (`src/` et `tests/`) |
+| `python -m enseigne.rayon` | lance la démonstration d'une classe (remplacez `rayon` par le nom du module) |
 
 Les tests et la vérification des types tournent aussi sur GitHub (Python 3.9 et 3.13) à chaque Pull Request : une PR ne peut être fusionnée que s'ils sont verts.
 
